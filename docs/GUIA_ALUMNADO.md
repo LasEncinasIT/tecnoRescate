@@ -12,8 +12,10 @@ automáticamente. Probad a meter datos buenos y malos.
 Reglas que tenéis que cumplir:
 
 - **Una sola columna como `PRIMARY KEY`.** Puede ser `INT AUTO_INCREMENT` o un código como el QR.
-- **Nombres de tabla fijos:** `donante`, `equipo`, `grupo_fp`, `alumno`, `tarea`, `intervencion`,
-  `componente`, `raee`, `articulo`.
+- **Nombres de tabla y de columna fijos:** `donante`, `equipo`, `grupo_fp`, `alumno`, `tarea`,
+  `intervencion`, `componente`, `raee`, `articulo`. Las columnas de cada tabla están en los
+  comentarios `TODO` de `sql/01_esquema.sql`: usad esos nombres, porque las pruebas automáticas
+  y la corrección los buscan. Podéis añadir columnas propias si admiten `NULL` o tienen `DEFAULT`.
 - **Relaciones con `FOREIGN KEY`.** Así los desplegables se rellenan solos.
 - **Restricciones de verdad:** `NOT NULL`, `UNIQUE`, `ENUM(...)`, `CHECK (...)`,
   `DEFAULT CURRENT_TIMESTAMP`. Si un dato no las cumple, la página muestra el error de MySQL.
@@ -100,9 +102,26 @@ Más posibilidades:
 Con un **lector de QR USB** el código se "teclea" solo en el campo que tenga el foco. Usad
 `autofocus` en el campo del QR.
 
+## Pruebas automáticas
+
+En `src/test/java/visible` tenéis pruebas que comprueban vuestras reglas, vuestras páginas y
+(con MySQL arrancado) parte de vuestras tablas. La corrección usa estas y otras parecidas.
+
+- Solo las de la Entrega 1: `mvn test -Dgroups=entrega1`. Solo las de la Entrega 2:
+  `mvn test -Dgroups=entrega2`. Todas: `mvn test`.
+- En IntelliJ también podéis pulsar ▶ junto a una clase o a una prueba.
+- Las de lo que aún no habéis hecho saldrán en rojo: es normal.
+- Cada prueba en rojo dice qué falta. Leed el mensaje antes de tocar el código.
+
+Las páginas también tienen nombre fijo: `equipos.html`, `grupos.html`, `alumnos.html`,
+`tareas.html`, `intervenciones.html`, `historial.html`, `componentes.html`, `raee.html` y
+`articulos.html`.
+
 ## Lista de comprobación por entidad
 
 - [ ] `CREATE TABLE` con su PK, sus FK y sus restricciones; probado en el Explorador.
-- [ ] Datos de prueba en `sql/02_datos_prueba.sql`.
+- [ ] Datos de prueba en `sql/02_datos_prueba.sql`, solo con nombres y correos inventados.
 - [ ] `Reglas<Tabla>.validar` con las reglas de la plantilla, probadas con datos buenos y malos.
-- [ ] Página HTML con formulario, listado y buscador, enlazada desde el menú y desde `index.html`.
+- [ ] Página HTML con formulario y listado (el buscador es opcional), enlazada desde el menú y desde
+      `index.html`.
+- [ ] Sus pruebas de `mvn test` en verde.

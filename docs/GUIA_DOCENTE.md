@@ -21,7 +21,7 @@ El esqueleto cubre todo lo demás:
 
 ## Propuesta de organización
 
-**Equipos de 3 o 4 personas.** Cada equipo puede encargarse de un bloque, o todos los equipos
+**Equipos de 2 o 3 personas**, formados en la primera sesión. Cada equipo puede encargarse de un bloque, o todos los equipos
 pueden hacer la aplicación completa:
 
 | Bloque | Tablas |
@@ -31,8 +31,12 @@ pueden hacer la aplicación completa:
 | Repuestos | `componente` |
 | Salida | `raee`, `articulo` |
 
-**Rotación de capas.** En cada iteración un miembro lleva el DDL, otro el Java y otro el HTML, y
-luego rotan. Así todos pasan por las tres capas.
+**Rotación de capas.** En cada iteración se reparten el DDL, el Java y el HTML, y luego rotan.
+Así todos pasan por las tres capas.
+
+**Nombres fijos y pruebas.** Los nombres de tablas, columnas y páginas son fijos (comentarios de
+`sql/01_esquema.sql`). El alumnado tiene pruebas visibles en `src/test/java/visible`; la corrección
+usa además una batería oculta que no está en el repositorio.
 
 **Iteraciones** de una o dos sesiones, cada una con una entidad completa (DDL, reglas y HTML):
 

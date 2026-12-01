@@ -4,3 +4,10 @@ target/
 out/
 config.local.properties
 .DS_Store
+
+# Solo docente: solución de referencia, batería oculta y herramientas de corrección
+docente/
+# tiza (buzón, sesión y configuración del aula) y ficheros personales
+.tiza-privado/
+tiza-privado.toml
+horarios*.png

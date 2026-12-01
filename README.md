@@ -59,6 +59,7 @@ src/main/resources/public/        ← páginas web
     plantilla.html                ← para copiar al crear páginas nuevas
     explorador.html               ← herramienta para probar vuestro DDL
     js/app.js, css/estilos.css
+src/test/java/visible/            ← pruebas automáticas (mvn test -Dgroups=entrega1)
 docs/
     GUIA_ALUMNADO.md              ← cómo trabajar en cada capa
     GUIA_DOCENTE.md               ← planificación y evaluación
