@@ -28,8 +28,6 @@ Con MySQL 8 instalado, ejecutad como `root` (MySQL Workbench o consola), en este
 2. `sql/01_esquema.sql` contiene vuestras tablas.
 3. `sql/02_datos_prueba.sql` añade datos de ejemplo. Es opcional.
 
-Si en clase usáis Docker, `docker compose up -d` deja todo listo.
-
 Si vuestro MySQL usa otro usuario o contraseña, copiad `config.properties` como
 `config.local.properties` y cambiad los datos ahí. Ese fichero no se sube a Git.
 
