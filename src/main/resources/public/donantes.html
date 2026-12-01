@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Donantes · TecnoRescate</title>
+  <link rel="stylesheet" href="css/estilos.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>♻️ TecnoRescate</h1>
+    <nav>
+      <a href="index.html">Inicio</a>
+      <a href="donantes.html">Donantes</a>
+      <a href="equipos.html">Equipos</a>
+      <!-- TODO: añadid aquí los enlaces a las páginas que vayáis creando -->
+      <a href="explorador.html">Explorador BD</a>
+    </nav>
+  </header>
+  <main>
+    <!--
+      EJEMPLO RESUELTO.
+      - data-tabla="donante": este formulario guarda en la tabla "donante".
+      - Cada campo tiene name = nombre exacto de la columna en MySQL.
+      - El id_donante es AUTO_INCREMENT, así que no aparece en el formulario.
+    -->
+    <h2>Nuevo donante</h2>
+    <form data-tabla="donante">
+      <label>Nombre
+        <input name="nombre" required>
+      </label>
+      <label>Apellidos
+        <input name="apellidos" required>
+      </label>
+      <label>Correo electrónico
+        <input name="correo" type="email" required>
+      </label>
+      <label>Rol
+        <select name="rol">
+          <option>Alumno</option>
+          <option>Profesor</option>
+          <option>Familiar</option>
+          <option>Otros</option>
+        </select>
+      </label>
+      <label>Curso <small>(solo alumnos y familiares)</small>
+        <input name="curso" placeholder="1º DAM">
+      </label>
+      <div class="botones">
+        <button type="submit">Guardar</button>
+      </div>
+    </form>
+
+    <h2>Donantes registrados</h2>
+    <input class="buscador" data-filtro="donante" placeholder="Buscar…">
+    <table data-listado="donante"
+           data-columnas="id_donante,nombre,apellidos,correo,rol,curso"
+           data-titulos="Id,Nombre,Apellidos,Correo,Rol,Curso"></table>
+  </main>
+</body>
+</html>

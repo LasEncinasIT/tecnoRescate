@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Equipos · TecnoRescate</title>
+  <link rel="stylesheet" href="css/estilos.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>♻️ TecnoRescate</h1>
+    <nav>
+      <a href="index.html">Inicio</a>
+      <a href="donantes.html">Donantes</a>
+      <a href="equipos.html">Equipos</a>
+      <!-- TODO: añadid aquí los enlaces a las páginas que vayáis creando -->
+      <a href="explorador.html">Explorador BD</a>
+    </nav>
+  </header>
+  <main>
+    <!--
+      PÁGINA A MEDIO HACER: completadla.
+      Antes de que funcione tenéis que haber creado la tabla "equipo" en MySQL.
+    -->
+    <h2>Recepción de equipos</h2>
+    <form data-tabla="equipo">
+      <label>Código QR
+        <!-- Con un lector de QR USB, el código se "teclea" solo en este campo -->
+        <input name="codigo_qr" placeholder="QR-EQ-001" required autofocus>
+      </label>
+
+      <label>Donante
+        <!--
+          Un <select> VACÍO cuyo name es una FOREIGN KEY se rellena solo
+          con los registros de la tabla referenciada.
+          data-texto indica qué columnas se ven en cada opción.
+        -->
+        <select name="id_donante" data-texto="nombre,apellidos"></select>
+      </label>
+
+      <!-- TODO: tipo de dispositivo (un <select> vacío se rellena solo si la columna es ENUM) -->
+      <!-- TODO: marca -->
+      <!-- TODO: modelo -->
+      <!-- TODO: fecha y hora de entrada (pista: <input type="datetime-local">) -->
+
+      <div class="botones">
+        <button type="submit">Registrar equipo</button>
+      </div>
+    </form>
+
+    <h2>Equipos registrados</h2>
+    <input class="buscador" data-filtro="equipo" placeholder="Buscar por QR, marca…">
+    <!-- TODO: elegid las columnas y los títulos que queréis mostrar -->
+    <table data-listado="equipo"></table>
+  </main>
+</body>
+</html>

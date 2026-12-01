@@ -1,0 +1,20 @@
+# Opcional: MySQL 8 en Docker, ya con la base de datos y el usuario creados.
+#   docker compose up -d
+# Los scripts de la carpeta sql/ se ejecutan automáticamente SOLO la primera vez.
+# Para empezar de cero:  docker compose down -v  &&  docker compose up -d
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: tecnorescate
+      MYSQL_USER: tecnorescate
+      MYSQL_PASSWORD: tecnorescate
+    ports:
+      - "3306:3306"
+    volumes:
+      - ./sql/01_esquema.sql:/docker-entrypoint-initdb.d/01_esquema.sql:ro
+      - ./sql/02_datos_prueba.sql:/docker-entrypoint-initdb.d/02_datos_prueba.sql:ro
+      - datos:/var/lib/mysql
+volumes:
+  datos:

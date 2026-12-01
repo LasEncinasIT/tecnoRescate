@@ -1,0 +1,49 @@
+package reglas;
+
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+class UtilTest {
+
+    @Test
+    void valorYCambiarIgnoranMayusculas() {
+        String[] columnas = {"Nombre", "Codigo_QR"};
+        String[] valores = {"Ana", "qr-eq-001"};
+
+        assertEquals("Ana", Util.valor(columnas, valores, "nombre"));
+        assertEquals("qr-eq-001", Util.valor(columnas, valores, "codigo_qr"));
+        assertNull(Util.valor(columnas, valores, "inexistente"));
+
+        Util.cambiar(columnas, valores, "codigo_qr", "QR-EQ-001");
+        assertEquals("QR-EQ-001", valores[1]);
+    }
+
+    @Test
+    void estaVacio() {
+        assertTrue(Util.estaVacio(null));
+        assertTrue(Util.estaVacio(""));
+        assertTrue(Util.estaVacio("   \t  "));
+        assertFalse(Util.estaVacio("hola"));
+    }
+
+    @Test
+    void esNumero() {
+        assertTrue(Util.esNumero("0"));
+        assertTrue(Util.esNumero("12345"));
+        assertFalse(Util.esNumero(""));
+        assertFalse(Util.esNumero(null));
+        assertFalse(Util.esNumero("12a3"));
+        assertFalse(Util.esNumero("-5"));
+        assertFalse(Util.esNumero("3.14"));
+    }
+
+    @Test
+    void estaEnLista() {
+        String[] roles = {"Alumno", "Profesor", "Familiar", "Otros"};
+        assertTrue(Util.estaEnLista("Alumno", roles));
+        assertTrue(Util.estaEnLista("Otros", roles));
+        assertFalse(Util.estaEnLista("Invitado", roles));
+        assertFalse(Util.estaEnLista(null, roles));
+    }
+}
