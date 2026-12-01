@@ -28,6 +28,23 @@ class UtilTest {
     }
 
     @Test
+    void esDecimalYANumero() {
+        assertTrue(Util.esDecimal("7"));
+        assertTrue(Util.esDecimal("7.5"));
+        assertTrue(Util.esDecimal("7,5"));
+        assertTrue(Util.esDecimal("-2"));
+        assertFalse(Util.esDecimal(""));
+        assertFalse(Util.esDecimal(null));
+        assertFalse(Util.esDecimal("1.2.3"));
+        assertFalse(Util.esDecimal("12a"));
+        assertFalse(Util.esDecimal("-"));
+        assertFalse(Util.esDecimal("5-"));
+        assertEquals(7.5, Util.aNumero("7,5"), 0.0001);
+        assertEquals(-2, Util.aNumero("-2"), 0.0001);
+        assertEquals(0, Util.aNumero("abc"), 0.0001);
+    }
+
+    @Test
     void esNumero() {
         assertTrue(Util.esNumero("0"));
         assertTrue(Util.esNumero("12345"));

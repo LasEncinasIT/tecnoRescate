@@ -25,6 +25,25 @@ USE tecnorescate;
 SET NAMES utf8mb4; -- para que las tildes y la ñ se guarden bien
 
 -- ---------------------------------------------------------------------
+-- EMPEZAR DE CERO: borra las tablas antes de volver a crearlas.
+--   Así podéis ejecutar este script ENTERO (rayo de Workbench) las veces
+--   que queráis, también si la última vez falló a medias.
+--   Ojo: se pierden los datos. Después, ejecutad otra vez 02_datos_prueba.sql.
+--   El orden importa: primero las tablas que apuntan a otras con una
+--   FOREIGN KEY, y al final las tablas a las que apuntan.
+--   No escribáis aquí DROP DATABASE ni CREATE DATABASE.
+-- ---------------------------------------------------------------------
+DROP TABLE IF EXISTS articulo;
+DROP TABLE IF EXISTS raee;
+DROP TABLE IF EXISTS intervencion;
+DROP TABLE IF EXISTS componente;
+DROP TABLE IF EXISTS alumno;
+DROP TABLE IF EXISTS grupo_fp;
+DROP TABLE IF EXISTS tarea;
+DROP TABLE IF EXISTS equipo;
+DROP TABLE IF EXISTS donante;
+
+-- ---------------------------------------------------------------------
 -- EJEMPLO RESUELTO: donantes
 -- ---------------------------------------------------------------------
 CREATE TABLE donante (
@@ -43,7 +62,7 @@ CREATE TABLE donante (
 --   marca          texto, opcional
 --   modelo         texto, opcional
 --   fecha_entrada  DATETIME, obligatoria, DEFAULT CURRENT_TIMESTAMP
---   id_donante     INT, obligatorio, FK -> donante
+--   id_donante     INT, obligatorio, FK -> donante (mismo tipo que donante.id_donante)
 -- ---------------------------------------------------------------------
 
 
@@ -61,7 +80,7 @@ CREATE TABLE donante (
 --   expediente  texto, obligatorio y ÚNICO
 --   nombre      texto, obligatorio
 --   apellidos   texto, obligatorio
---   id_grupo    obligatorio, FK -> grupo_fp
+--   id_grupo    obligatorio, FK -> grupo_fp (mismo tipo que grupo_fp.id_grupo)
 -- ---------------------------------------------------------------------
 
 
@@ -70,7 +89,7 @@ CREATE TABLE donante (
 --   id_tarea            PK, texto (T01, T02...)
 --   nombre              texto, obligatorio y ÚNICO (una de ellas: 'Triaje')
 --   descripcion         texto, opcional
---   id_tarea_siguiente  opcional, FK -> tarea (¡FK a la propia tabla!)
+--   id_tarea_siguiente  opcional, FK -> tarea (¡FK a la propia tabla!; mismo tipo que id_tarea)
 -- ---------------------------------------------------------------------
 
 
@@ -78,8 +97,10 @@ CREATE TABLE donante (
 -- TODO (Entrega 1): intervencion — historial de trabajo sobre cada equipo
 --   id_intervencion       PK, INT AUTO_INCREMENT
 --   fecha_hora            DATETIME, obligatoria, DEFAULT CURRENT_TIMESTAMP
---   codigo_qr             opcional, FK -> equipo
---   codigo_qr_componente  opcional (en la Entrega 2 será FK -> componente)
+--   codigo_qr             opcional, FK -> equipo (mismo tipo que equipo.codigo_qr)
+--   codigo_qr_componente  opcional, VARCHAR del mismo tamaño que equipo.codigo_qr
+--                         (sin FK por ahora: la tabla componente aún no
+--                         existe; la FK se añade en la Entrega 2)
 --   id_tarea              obligatorio, FK -> tarea
 --   id_alumno             obligatorio, FK -> alumno
 --   observaciones         texto, opcional
@@ -97,7 +118,8 @@ CREATE TABLE donante (
 --   CHECK: exactamente uno de id_donante y codigo_qr_origen tiene valor
 --
 --   Después, añadid la FK de intervencion.codigo_qr_componente -> componente
---   (pista: ALTER TABLE ... ADD FOREIGN KEY ..., o cambiad el orden de las tablas).
+--   con un ALTER TABLE al final del script. Las dos cosas están explicadas,
+--   con ejemplos, en la página «2i. Paso a paso: CHECK y la FK que llega tarde».
 -- ---------------------------------------------------------------------
 
 
@@ -105,7 +127,8 @@ CREATE TABLE donante (
 -- TODO (Entrega 2): raee — equipos enviados a reciclaje (regla 4)
 --   id_raee       PK, INT AUTO_INCREMENT
 --   codigo_qr     obligatorio y ÚNICO, FK -> equipo
---   peso_kg       DECIMAL, obligatorio, CHECK mayor que 0
+--   peso_kg       DECIMAL(6,2), obligatorio, CHECK mayor que 0
+--                 (sin el (6,2), MySQL no guarda decimales: 7.5 pasaría a 8)
 --   fecha_salida  DATE, obligatoria
 -- ---------------------------------------------------------------------
 
@@ -114,7 +137,7 @@ CREATE TABLE donante (
 -- TODO (Entrega 2): articulo — mercadillo solidario (regla 4)
 --   id_articulo  PK, INT AUTO_INCREMENT
 --   codigo_qr    obligatorio y ÚNICO, FK -> equipo
---   precio       DECIMAL, obligatorio, CHECK entre 0 y 50
+--   precio       DECIMAL(5,2), obligatorio, CHECK entre 0 y 50 (ambos incluidos)
 --   estado       ENUM('Disponible','Reservado','Vendido'), obligatorio, DEFAULT 'Disponible'
 --   fecha_venta  DATE, opcional
 -- ---------------------------------------------------------------------

@@ -9,7 +9,8 @@ import java.util.Map;
 /**
  * Herramientas para escribir las reglas de negocio.
  *
- * Los metodos de la PRIMERA parte (valor, cambiar, estaVacio, esNumero, estaEnLista)
+ * Los metodos de la PRIMERA parte (valor, cambiar, estaVacio, esNumero, estaEnLista,
+ * esDecimal y aNumero)
  * solo usan arrays, bucles y condicionales: leedlos y aseguraos de entenderlos.
  *
  * Los de la SEGUNDA parte (existe, contar, buscar) consultan la base de datos.
@@ -76,6 +77,45 @@ public class Util {
             }
         }
         return false;
+    }
+
+    /**
+     * true si el texto es un numero, con o sin decimales y con o sin signo.
+     * Acepta el punto y la coma: "7", "7.5", "7,5", "-2".
+     * Usadlo antes de aNumero(...) con precios y pesos.
+     */
+    public static boolean esDecimal(String texto) {
+        if (estaVacio(texto)) {
+            return false;
+        }
+        String t = texto.trim().replace(',', '.');
+        int digitos = 0;
+        int puntos = 0;
+        for (int i = 0; i < t.length(); i++) {
+            char c = t.charAt(i);
+            if (Character.isDigit(c)) {
+                digitos++;
+            } else if (c == '.') {
+                puntos++;
+            } else if (c == '-' && i == 0) {
+                // un signo menos solo al principio
+            } else {
+                return false;
+            }
+        }
+        return digitos > 0 && puntos <= 1;
+    }
+
+    /**
+     * Convierte un texto en numero para poder compararlo.
+     * Ejemplo: Util.aNumero("7,5") -> 7.5
+     * Comprobad antes con Util.esDecimal(texto): si no es un numero, devuelve 0.
+     */
+    public static double aNumero(String texto) {
+        if (!esDecimal(texto)) {
+            return 0;
+        }
+        return Double.parseDouble(texto.trim().replace(',', '.'));
     }
 
     // ==================================================================

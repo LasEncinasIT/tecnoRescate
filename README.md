@@ -25,8 +25,10 @@ Navegador (HTML + app.js)  ──fetch JSON──▶  API REST Java  ──▶  
 Con MySQL 8 instalado, ejecutad como `root` (MySQL Workbench o consola), en este orden:
 
 1. `sql/00_crear_base_de_datos.sql` crea la base de datos `tecnorescate` y su usuario. Solo una vez.
-2. `sql/01_esquema.sql` contiene vuestras tablas.
-3. `sql/02_datos_prueba.sql` añade datos de ejemplo. Es opcional.
+2. `sql/01_esquema.sql` contiene vuestras tablas. Empieza borrándolas, así que se puede ejecutar
+   entero tantas veces como haga falta (se pierden los datos).
+3. `sql/02_datos_prueba.sql` añade datos de ejemplo. Opcional al principio; obligatorio en la
+   Entrega 2. Ejecutadlo siempre después de `01_esquema.sql`.
 
 Si vuestro MySQL usa otro usuario o contraseña, copiad `config.properties` como
 `config.local.properties` y cambiad los datos ahí. Ese fichero no se sube a Git.
@@ -41,6 +43,9 @@ Si vuestro MySQL usa otro usuario o contraseña, copiad `config.properties` como
 
 Los cambios en los **HTML** se ven al recargar el navegador. Los cambios en **Java** necesitan
 reiniciar (⟳ o ■ y ▶). Los cambios en el **DDL** se ven al recargar la página.
+
+Para pasar las pruebas, elegid arriba a la derecha **Pruebas Entrega 1** (o **Pruebas Entrega 2**)
+y pulsad ▶. Con MySQL arrancado.
 
 Desde terminal también se puede arrancar así: `mvn compile exec:java`
 
@@ -62,7 +67,6 @@ src/main/resources/public/        ← páginas web
 src/test/java/visible/            ← pruebas automáticas (mvn test -Dgroups=entrega1)
 docs/
     GUIA_ALUMNADO.md              ← cómo trabajar en cada capa
-    GUIA_DOCENTE.md               ← planificación y evaluación
 ```
 
 ## API REST
