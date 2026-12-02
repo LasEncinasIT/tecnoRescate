@@ -14,7 +14,7 @@ package reglas;
  *  3. Si hay QR de equipo y ese equipo ya esta en RAEE, no se guarda (devolved un mensaje de error):
  *     no se puede seguir trabajando en el.
  *     Pista: Util.existe("raee", "codigo_qr", qr)
- *     Necesita que exista la tabla raee (se crea el miercoles). Antes, el programa
+ *     Necesita que exista la tabla raee (se crea el lunes 14). Antes, el programa
  *     dira "No existe la tabla 'raee'" al guardar una intervencion.
  */
 public class ReglasIntervencion {
